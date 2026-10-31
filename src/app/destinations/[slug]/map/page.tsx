@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
     title: `${destination.name} on the map`,
     description: `Where ${destination.name} is in ${destination.region}, with nearby Lots of Trips destinations on an interactive map.`,
     alternates: { canonical: destinationMapHref(destination.slug) },
+    robots: { index: false, follow: true },
   };
 }
 

@@ -17,7 +17,7 @@ import { getTourFaqs } from "@/lib/data/guides";
 import { getRelatedTours, getTour, getTours } from "@/lib/data/tours";
 import { getFeaturedReview, getGoogleReviews } from "@/lib/reviews/getGoogleReviews";
 import { formatNightsDays, truncateAtWord } from "@/lib/utils/format";
-import { buildFaqSchema, organizationId } from "@/lib/utils/schema";
+import { buildBreadcrumbSchema, buildFaqSchema, organizationId } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 export function generateStaticParams() {
@@ -30,14 +30,14 @@ export async function generateMetadata({ params }: PageProps<"/tours/[slug]">): 
   if (!tour) return {};
 
   const nightsDays = formatNightsDays(tour.durationDays);
-  const title = `${tour.title} Tour Package — ${nightsDays} Itinerary`;
-  const description = truncateAtWord(
-    `${nightsDays} ${tour.title} tour package. ${tour.summary} Stays, private cab and sightseeing included — custom quote on WhatsApp.`,
-    300,
-  );
   const coverImage = tour.cover.src;
   const placeNames = tour.destinations.map((slug) => getDestination(slug)?.name ?? slug);
   const route = placeNames.join(" ");
+  const title = `${route} Tour Package — ${nightsDays} Itinerary`;
+  const description = truncateAtWord(
+    `${nightsDays} ${route} tour package with hotels, private cab and sightseeing. ${tour.summary}`,
+    160,
+  );
 
   return {
     title,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/tours/[slug]">): 
     alternates: { canonical: `/tours/${tour.slug}` },
     openGraph: {
       type: "website",
-      title: `${tour.title} — ${tour.durationDays} Days Himalayan Journey`,
+      title,
       description,
       url: `/tours/${tour.slug}`,
       images: [
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: PageProps<"/tours/[slug]">): 
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tour.title} — ${tour.durationDays} Days Himalayan Journey`,
+      title,
       description,
       images: [coverImage],
     },
@@ -95,7 +95,6 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
       description: tour.summary,
       url: `${siteUrl}/tours/${tour.slug}`,
       image: `${siteUrl}${tour.cover.src}`,
-      touristType: tour.difficulty,
       itinerary: {
         "@type": "ItemList",
         numberOfItems: tour.itinerary.length,
@@ -111,30 +110,10 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
       },
       provider: { "@id": organizationId(siteUrl) },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Journeys",
-          item: `${siteUrl}/tours`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: tour.title,
-          item: `${siteUrl}/tours/${tour.slug}`,
-        },
-      ],
-    },
+    buildBreadcrumbSchema(siteUrl, [
+      { name: "Journeys", path: "/tours" },
+      { name: tour.title, path: `/tours/${tour.slug}` },
+    ]),
     buildFaqSchema(faqs),
   ];
 

@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { resolveImage } from "@/lib/data/images";
 import { getTours } from "@/lib/data/tours";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 export const metadata: Metadata = {
@@ -39,29 +40,20 @@ export const metadata: Metadata = {
 
 export default function ToursPage() {
   const siteUrl = getSiteUrl();
+  const tours = getTours();
 
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteUrl}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Journeys",
-        item: `${siteUrl}/tours`,
-      },
-    ],
-  };
+  const schemas = [
+    buildBreadcrumbSchema(siteUrl, [{ name: "Journeys", path: "/tours" }]),
+    buildItemListSchema(
+      siteUrl,
+      "Uttarakhand & Himachal tour packages",
+      tours.map((tour) => ({ name: tour.title, path: `/tours/${tour.slug}` })),
+    ),
+  ];
 
   return (
     <>
-      <JsonLd data={breadcrumbs} />
+      <JsonLd data={schemas} />
       <PageHeader
         eyebrow="Journeys"
         title={
@@ -72,7 +64,7 @@ export default function ToursPage() {
         description="Start from one of our tried-and-tested journeys and we will tailor the dates, hotels and pace to you."
       />
       <section className="container-x pb-section">
-        <TourGrid tours={getTours()} />
+        <TourGrid tours={tours} />
       </section>
       <PlanCta image={resolveImage({ destination: "dharamshala", index: 0 }, "Triund ridge")} />
     </>

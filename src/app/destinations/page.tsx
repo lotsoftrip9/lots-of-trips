@@ -9,6 +9,7 @@ import { getDestinations } from "@/lib/data/destinations";
 import { getMapData } from "@/lib/data/map";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { resolveImage } from "@/lib/data/images";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 import { getWeatherForAll } from "@/lib/weather/getWeather";
 
@@ -47,28 +48,18 @@ export default async function DestinationsPage() {
   const weather = await getWeatherForAll(destinations);
   const siteUrl = getSiteUrl();
 
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteUrl}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Destinations",
-        item: `${siteUrl}/destinations`,
-      },
-    ],
-  };
+  const schemas = [
+    buildBreadcrumbSchema(siteUrl, [{ name: "Destinations", path: "/destinations" }]),
+    buildItemListSchema(
+      siteUrl,
+      "Places to visit in Uttarakhand & Himachal",
+      destinations.map((item) => ({ name: item.name, path: `/destinations/${item.slug}` })),
+    ),
+  ];
 
   return (
     <>
-      <JsonLd data={breadcrumbs} />
+      <JsonLd data={schemas} />
       <PageHeader
         eyebrow="Destinations"
         title={

@@ -12,6 +12,19 @@ export interface Faq {
   answer: string;
 }
 
+export interface PlaceToVisit {
+  name: string;
+  description: string;
+}
+
+export interface DestinationGuide {
+  seoTitle: string;
+  seoDescription: string;
+  idealDays: string;
+  placesToVisit: PlaceToVisit[];
+  faqs: Faq[];
+}
+
 export interface PolicySection {
   heading: string;
   body: string[];

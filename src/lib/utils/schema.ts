@@ -4,6 +4,39 @@ import type { Faq } from "@/types/guide";
 
 export const organizationId = (siteUrl: string) => `${siteUrl}/#organization`;
 
+interface SchemaLink {
+  name: string;
+  path: string;
+}
+
+export function buildBreadcrumbSchema(siteUrl: string, crumbs: SchemaLink[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...crumbs].map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: `${siteUrl}${crumb.path}`,
+    })),
+  };
+}
+
+export function buildItemListSchema(siteUrl: string, name: string, entries: SchemaLink[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: entries.length,
+    itemListElement: entries.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      url: `${siteUrl}${entry.path}`,
+    })),
+  };
+}
+
 export function buildFaqSchema(faqs: Faq[]) {
   return {
     "@context": "https://schema.org",

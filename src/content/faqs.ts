@@ -1,6 +1,6 @@
 import { formatMonthList } from "@/lib/utils/format";
 import type { DestinationContent } from "@/types/destination";
-import type { Faq, TravelLeg } from "@/types/guide";
+import type { DestinationGuide, Faq, TravelLeg } from "@/types/guide";
 
 const LOW_ALTITUDE_M = 1000;
 
@@ -21,14 +21,32 @@ function reachAnswer(name: string, legs: TravelLeg[]) {
   return [...parts.filter(Boolean), "We arrange private pickups from any of these."].join(" ");
 }
 
-export function buildDestinationFaqs(destination: DestinationContent, legs: TravelLeg[]): Faq[] {
+function reachQuestion(name: string, legs: TravelLeg[]) {
+  const roadHub = legs.find((leg) => leg.mode === "road")?.hub;
+  return roadHub ? `How do I reach ${name} from ${roadHub}?` : `How do I reach ${name}?`;
+}
+
+export function buildDestinationFaqs(
+  destination: DestinationContent,
+  legs: TravelLeg[],
+  guide?: DestinationGuide,
+): Faq[] {
   const { name } = destination;
   return [
     {
       question: `When is the best time to visit ${name}?`,
       answer: `The best months to visit ${name} are ${formatMonthList(destination.bestMonths)}. Outside these months you can still travel, and we will tell you honestly what the weather and roads will be like.`,
     },
-    ...(legs.length ? [{ question: `How do I reach ${name}?`, answer: reachAnswer(name, legs) }] : []),
+    ...(guide
+      ? [
+          {
+            question: `How many days are enough for ${name}?`,
+            answer: `${guide.idealDays} is ideal for ${name}. That covers the main sights at an easy pace, and we can add nearby places if you have longer.`,
+          },
+          ...guide.faqs,
+        ]
+      : []),
+    ...(legs.length ? [{ question: reachQuestion(name, legs), answer: reachAnswer(name, legs) }] : []),
     { question: `How high is ${name}? Will the altitude be a problem?`, answer: altitudeAnswer(destination) },
     {
       question: `How much does a trip to ${name} cost?`,

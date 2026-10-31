@@ -7,6 +7,7 @@ import { PlanCta } from "@/components/sections/shared/PlanCta";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { resolveImage } from "@/lib/data/images";
+import { buildBreadcrumbSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 export const metadata: Metadata = {
@@ -39,24 +40,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const siteUrl = getSiteUrl();
 
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteUrl}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "About Us",
-        item: `${siteUrl}/about`,
-      },
-    ],
-  };
+  const breadcrumbs = buildBreadcrumbSchema(siteUrl, [{ name: "About Us", path: "/about" }]);
 
   return (
     <>

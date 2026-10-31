@@ -6,7 +6,7 @@ import { EmbeddedForm } from "@/components/ui/EmbeddedForm";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { siteConfig } from "@/content/site";
-import { buildOrganizationSchema, organizationId } from "@/lib/utils/schema";
+import { buildBreadcrumbSchema, buildOrganizationSchema, organizationId } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 const DESCRIPTION =
@@ -57,24 +57,7 @@ export default function ContactPage() {
       mainEntity: { "@id": organizationId(siteUrl) },
     },
     buildOrganizationSchema(siteUrl),
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Contact",
-          item: `${siteUrl}/contact`,
-        },
-      ],
-    },
+    buildBreadcrumbSchema(siteUrl, [{ name: "Contact", path: "/contact" }]),
   ];
 
   return (

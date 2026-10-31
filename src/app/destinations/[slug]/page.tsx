@@ -8,6 +8,7 @@ import { GettingThere } from "@/components/sections/destination/GettingThere";
 import { LiveWeather } from "@/components/sections/destination/LiveWeather";
 import { NextDestination } from "@/components/sections/destination/NextDestination";
 import { PhotoGrid } from "@/components/sections/destination/PhotoGrid";
+import { PlacesToVisit } from "@/components/sections/destination/PlacesToVisit";
 import { SeasonBar } from "@/components/sections/destination/SeasonBar";
 import { FaqSection } from "@/components/sections/shared/FaqSection";
 import { PlanCta } from "@/components/sections/shared/PlanCta";
@@ -15,11 +16,11 @@ import { TourGrid } from "@/components/sections/shared/TourGrid";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { destinationQuestions } from "@/content/tripzy";
 import { getAdjacentDestination, getDestination, getDestinations } from "@/lib/data/destinations";
-import { getDestinationFaqs, getGettingThere } from "@/lib/data/guides";
+import { getDestinationFaqs, getDestinationGuide, getGettingThere } from "@/lib/data/guides";
 import { getToursForDestination } from "@/lib/data/tours";
-import { truncateAtWord } from "@/lib/utils/format";
+import { stateLabel, tripTypeLabel, truncateAtWord } from "@/lib/utils/format";
 import { destinationMapHref } from "@/lib/utils/maps";
-import { buildFaqSchema } from "@/lib/utils/schema";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 export function generateStaticParams() {
@@ -32,9 +33,12 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
   if (!destination) return {};
 
   const coverImage = destination.images[0]?.src;
-  const stateLabel = destination.state === "uttarakhand" ? "Uttarakhand" : "Himachal Pradesh";
-  const title = `${destination.name} Tour Packages & Travel Guide — Best Time, Weather`;
-  const description = `${truncateAtWord(destination.description, 110)} Places to visit, best time and live weather in ${destination.name}, ${stateLabel}.`;
+  const stateName = stateLabel(destination.state);
+  const guide = getDestinationGuide(destination.slug);
+  const title = guide?.seoTitle ?? `${destination.name} Tour Package — Places to Visit & Best Time`;
+  const description =
+    guide?.seoDescription ??
+    `${truncateAtWord(destination.description, 110)} Places to visit, best time and live weather in ${destination.name}, ${stateName}.`;
 
   return {
     title,
@@ -43,19 +47,19 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
       `${destination.name} tour package`,
       `${destination.name} tour package from Delhi`,
       `${destination.name} trip`,
-      `${destination.name} travel guide`,
+      `${destination.name} trip plan`,
+      `${destination.name} tour package for couple`,
+      `${destination.name} tour package for family`,
       `places to visit in ${destination.name}`,
-      `things to do in ${destination.name}`,
       `best time to visit ${destination.name}`,
       `how to reach ${destination.name}`,
       `${destination.name} weather`,
-      `${destination.name} ${stateLabel}`,
-      ...destination.highlights,
+      ...(guide?.placesToVisit.map((place) => place.name) ?? destination.highlights),
     ],
     alternates: { canonical: `/destinations/${destination.slug}` },
     openGraph: {
       type: "website",
-      title: `${destination.name} — ${destination.tagline}`,
+      title,
       description,
       url: `/destinations/${destination.slug}`,
       images: coverImage
@@ -64,14 +68,14 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
               url: coverImage,
               width: 1200,
               height: 800,
-              alt: `${destination.name} in ${stateLabel}`,
+              alt: `${destination.name} in ${stateName}`,
             },
           ]
         : undefined,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${destination.name} — ${destination.tagline}`,
+      title,
       description,
       images: coverImage ? [coverImage] : undefined,
     },
@@ -85,8 +89,9 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
 
   const tours = getToursForDestination(destination.slug);
   const faqs = getDestinationFaqs(destination);
+  const guide = getDestinationGuide(destination.slug);
+  const places = guide?.placesToVisit ?? [];
   const siteUrl = getSiteUrl();
-  const stateName = destination.state === "uttarakhand" ? "Uttarakhand" : "Himachal Pradesh";
 
   const schemas = [
     {
@@ -101,37 +106,22 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
         latitude: destination.coordinates.lat,
         longitude: destination.coordinates.lng,
       },
-      touristType: destination.types,
+      touristType: destination.types.map(tripTypeLabel),
       containedInPlace: {
         "@type": "AdministrativeArea",
-        name: stateName,
+        name: stateLabel(destination.state),
       },
+      includesAttraction: places.map((place) => ({
+        "@type": "TouristAttraction",
+        name: place.name,
+        description: place.description,
+      })),
       hasMap: `${siteUrl}${destinationMapHref(destination.slug)}`,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Destinations",
-          item: `${siteUrl}/destinations`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: destination.name,
-          item: `${siteUrl}/destinations/${destination.slug}`,
-        },
-      ],
-    },
+    buildBreadcrumbSchema(siteUrl, [
+      { name: "Destinations", path: "/destinations" },
+      { name: destination.name, path: `/destinations/${destination.slug}` },
+    ]),
     buildFaqSchema(faqs),
   ];
 
@@ -139,7 +129,8 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
     <>
       <JsonLd data={schemas} />
       <DestinationHero destination={destination} />
-      <DestinationOverview destination={destination} />
+      <DestinationOverview destination={destination} idealDays={guide?.idealDays} />
+      <PlacesToVisit name={destination.name} places={places} />
       <div className="container-x pb-section">
         <AskTripzy questions={destinationQuestions(destination.name)} />
       </div>

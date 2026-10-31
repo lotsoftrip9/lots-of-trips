@@ -1,3 +1,4 @@
+import type { Faq } from "./guide";
 import type { ImageAsset } from "./image";
 
 export type StateSlug = "uttarakhand" | "himachal";
@@ -44,4 +45,5 @@ export interface StateInfo {
   description: string;
   heroImage: { destination: string; index: number };
   stats: { label: string; value: string }[];
+  faqs: Faq[];
 }

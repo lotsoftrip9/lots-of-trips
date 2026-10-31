@@ -7,6 +7,7 @@ import { SectionIntro } from "@/components/ui/SectionIntro";
 import { collectionsCopy } from "@/content/collections";
 import { getCollections } from "@/lib/data/collections";
 import { getQuizCandidates } from "@/lib/data/quiz";
+import { buildBreadcrumbSchema, buildItemListSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 const description =
@@ -33,24 +34,12 @@ export default function TripsPage() {
   const collections = getCollections();
 
   const schemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-        { "@type": "ListItem", position: 2, name: collectionsCopy.eyebrow, item: `${siteUrl}/trips` },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      itemListElement: collections.map((collection, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: collection.label,
-        url: `${siteUrl}/trips/${collection.slug}`,
-      })),
-    },
+    buildBreadcrumbSchema(siteUrl, [{ name: collectionsCopy.eyebrow, path: "/trips" }]),
+    buildItemListSchema(
+      siteUrl,
+      collectionsCopy.eyebrow,
+      collections.map((collection) => ({ name: collection.label, path: `/trips/${collection.slug}` })),
+    ),
   ];
 
   return (

@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getDestinations } from "@/lib/data/destinations";
 import { getAllCredits } from "@/lib/data/images";
+import { buildBreadcrumbSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 
 export const metadata: Metadata = {
@@ -27,24 +28,7 @@ export default function CreditsPage() {
   const credits = getAllCredits();
   const siteUrl = getSiteUrl();
 
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${siteUrl}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Photo Credits",
-        item: `${siteUrl}/credits`,
-      },
-    ],
-  };
+  const breadcrumbs = buildBreadcrumbSchema(siteUrl, [{ name: "Photo Credits", path: "/credits" }]);
 
   return (
     <>

@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { collectionsCopy } from "@/content/collections";
 import { getCollection, getCollections, getOtherCollections } from "@/lib/data/collections";
-import { buildFaqSchema } from "@/lib/utils/schema";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 import { buildWhatsAppLink } from "@/lib/utils/whatsapp";
 
@@ -46,15 +46,10 @@ export default async function CollectionPage({ params }: PageProps<"/trips/[slug
 
   const siteUrl = getSiteUrl();
   const schemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-        { "@type": "ListItem", position: 2, name: collectionsCopy.eyebrow, item: `${siteUrl}/trips` },
-        { "@type": "ListItem", position: 3, name: collection.label, item: `${siteUrl}/trips/${collection.slug}` },
-      ],
-    },
+    buildBreadcrumbSchema(siteUrl, [
+      { name: collectionsCopy.eyebrow, path: "/trips" },
+      { name: collection.label, path: `/trips/${collection.slug}` },
+    ]),
     buildFaqSchema(collection.faqs),
   ];
 

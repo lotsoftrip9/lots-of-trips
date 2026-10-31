@@ -8,11 +8,17 @@ import { formatAltitude, formatMonthRange, tripTypeLabel } from "@/lib/utils/for
 import { buildPriceEnquiryLink } from "@/lib/utils/whatsapp";
 import type { Destination } from "@/types/destination";
 
-export function DestinationOverview({ destination }: { destination: Destination }) {
+interface DestinationOverviewProps {
+  destination: Destination;
+  idealDays?: string;
+}
+
+export function DestinationOverview({ destination, idealDays }: DestinationOverviewProps) {
   const facts = [
     { label: "Region", value: destination.region },
     { label: "Altitude", value: formatAltitude(destination.altitudeM) },
     { label: "Best time", value: formatMonthRange(destination.bestMonths) },
+    ...(idealDays ? [{ label: "Ideal stay", value: idealDays }] : []),
     { label: "Good for", value: destination.types.map(tripTypeLabel).join(", ") },
   ];
 
