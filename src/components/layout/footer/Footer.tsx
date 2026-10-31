@@ -1,6 +1,6 @@
 import { Clock, Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
+import { FaGoogle, FaInstagram, FaWhatsapp } from "react-icons/fa6";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 import { bookingStatus, companyNav, legalNav, siteConfig } from "@/content/site";
@@ -104,6 +104,15 @@ export function Footer() {
                 className={styles.social}
               >
                 <FaInstagram className="size-4" />
+              </a>
+              <a
+                href={siteConfig.reviews.googleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Review us on Google"
+                className={styles.social}
+              >
+                <FaGoogle className="size-4" />
               </a>
             </div>
           </div>

@@ -11,6 +11,7 @@ import { TwoStates } from "@/components/sections/home/TwoStates";
 import { TripPlanner } from "@/components/sections/home/trip-planner/TripPlanner";
 import { DestinationMap } from "@/components/sections/map/DestinationMap";
 import { FaqSection } from "@/components/sections/shared/FaqSection";
+import { GoogleReview } from "@/components/sections/shared/google-review/GoogleReview";
 import { HowItWorks } from "@/components/sections/shared/how-it-works/HowItWorks";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { experiences } from "@/content/experiences";
@@ -130,6 +131,7 @@ export default async function HomePage() {
       <SeasonStrip destinations={destinations} />
       <ExperienceGrid items={experienceItems} />
       <Testimonials items={getTestimonials()} />
+      <GoogleReview />
       <InstagramStrip images={INSTAGRAM_REFS.map((ref) => resolveImage(ref, "Lots of Trips on Instagram"))} />
       <FaqSection title="Questions people ask before they book" faqs={homeFaqs} subject="planning a trip with you" />
       <TripPlanner destinations={finderDestinations} />

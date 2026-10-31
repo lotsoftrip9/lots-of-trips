@@ -1,0 +1,35 @@
+.star {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.stars > :nth-child(2) .star {
+  transition-delay: 50ms;
+}
+
+.stars > :nth-child(3) .star {
+  transition-delay: 100ms;
+}
+
+.stars > :nth-child(4) .star {
+  transition-delay: 150ms;
+}
+
+.stars > :nth-child(5) .star {
+  transition-delay: 200ms;
+}
+
+.card:hover .star,
+.card:focus-visible .star {
+  transform: translateY(-6px) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    transition: none;
+  }
+
+  .card:hover .star,
+  .card:focus-visible .star {
+    transform: none;
+  }
+}

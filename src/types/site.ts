@@ -27,6 +27,9 @@ export interface SiteConfig {
   social: {
     instagram: { handle: string; url: string };
   };
+  reviews: {
+    googleUrl: string;
+  };
 }
 
 export interface NavDestinationGroup {

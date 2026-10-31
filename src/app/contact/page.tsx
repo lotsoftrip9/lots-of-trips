@@ -1,6 +1,7 @@
 import { Clock, MapPin, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { ContactChannels } from "@/components/sections/contact/ContactChannels";
+import { GoogleReview } from "@/components/sections/shared/google-review/GoogleReview";
 import { EmbeddedForm } from "@/components/ui/EmbeddedForm";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -118,6 +119,8 @@ export default function ContactPage() {
           <p className="mt-8 text-center text-[13px] text-slate">{contact.address}</p>
         </div>
       </section>
+
+      <GoogleReview />
     </>
   );
 }

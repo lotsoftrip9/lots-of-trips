@@ -28,6 +28,9 @@ export const siteConfig: SiteConfig = {
       url: "https://www.instagram.com/lotsoftrips_/",
     },
   },
+  reviews: {
+    googleUrl: "https://g.page/r/CdhtxCBd_Vo4ECE/review",
+  },
 };
 
 export const mainNav: NavItem[] = [
