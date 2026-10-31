@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
     `${truncateAtWord(destination.description, 110)} Places to visit, best time and live weather in ${destination.name}, ${stateName}.`;
 
   return {
-    title,
+    title: guide ? { absolute: title } : title,
     description,
     keywords: [
       `${destination.name} tour package`,
