@@ -86,7 +86,10 @@ export const formatDate = (iso: string) =>
     new Date(iso),
   );
 
-export const pluralize = (count: number, singular: string, plural = `${singular}s`) =>
+export const formatMonthYear = (iso: string) =>
+  new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+
+export const pluralize =(count: number, singular: string, plural = `${singular}s`) =>
   `${count} ${count === 1 ? singular : plural}`;
 
 export const formatNightsDays = (days: number) => `${Math.max(days - 1, 1)}N/${days}D`;

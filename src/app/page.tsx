@@ -26,8 +26,8 @@ import {
 } from "@/lib/data/destinations";
 import { resolveImage } from "@/lib/data/images";
 import { getMapData } from "@/lib/data/map";
-import { getTestimonials } from "@/lib/data/testimonials";
 import { getFeaturedTours } from "@/lib/data/tours";
+import { getGoogleReviews } from "@/lib/reviews/getGoogleReviews";
 import { buildFaqSchema, buildOrganizationSchema, organizationId } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
 import { getWeatherForAll } from "@/lib/weather/getWeather";
@@ -85,7 +85,7 @@ const INSTAGRAM_REFS = [
 
 export default async function HomePage() {
   const destinations = getDestinations();
-  const weather = await getWeatherForAll(destinations);
+  const [weather, reviews] = await Promise.all([getWeatherForAll(destinations), getGoogleReviews()]);
   const statePanels = getStates().map((state) => ({
     ...state,
     image: getStateHeroImage(state.slug),
@@ -130,7 +130,7 @@ export default async function HomePage() {
       <HowItWorks />
       <SeasonStrip destinations={destinations} />
       <ExperienceGrid items={experienceItems} />
-      <Testimonials items={getTestimonials()} />
+      {reviews && <Testimonials summary={reviews} />}
       <GoogleReview />
       <InstagramStrip images={INSTAGRAM_REFS.map((ref) => resolveImage(ref, "Lots of Trips on Instagram"))} />
       <FaqSection title="Questions people ask before they book" faqs={homeFaqs} subject="planning a trip with you" />

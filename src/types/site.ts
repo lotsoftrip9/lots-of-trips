@@ -29,6 +29,8 @@ export interface SiteConfig {
   };
   reviews: {
     googleUrl: string;
+    listUrl: string;
+    featurableWidgetId: string;
   };
 }
 
@@ -52,15 +54,6 @@ export interface HeaderData {
   search: SearchData;
 }
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  city: string;
-  party: string;
-  tourSlug: string;
-  travelled: string;
-}
-
 export type SavedTripKind = "tour" | "destination";
 
 export interface SavedTrip {
@@ -80,11 +73,6 @@ export interface HotelStyle {
 export interface ProcessStep {
   title: string;
   description: string;
-}
-
-export interface ResolvedTestimonial extends Testimonial {
-  tourTitle: string;
-  image: ImageAsset;
 }
 
 export interface Experience {

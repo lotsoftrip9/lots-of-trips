@@ -14,8 +14,8 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { tourQuestions } from "@/content/tripzy";
 import { getDestination } from "@/lib/data/destinations";
 import { getTourFaqs } from "@/lib/data/guides";
-import { getTestimonialForTour } from "@/lib/data/testimonials";
 import { getRelatedTours, getTour, getTours } from "@/lib/data/tours";
+import { getFeaturedReview, getGoogleReviews } from "@/lib/reviews/getGoogleReviews";
 import { formatNightsDays, truncateAtWord } from "@/lib/utils/format";
 import { buildFaqSchema, organizationId } from "@/lib/utils/schema";
 import { getSiteUrl } from "@/lib/utils/siteUrl";
@@ -85,6 +85,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
   const related = getRelatedTours(slug);
   const siteUrl = getSiteUrl();
   const faqs = getTourFaqs();
+  const review = getFeaturedReview(await getGoogleReviews());
 
   const schemas = [
     {
@@ -154,7 +155,7 @@ export default async function TourPage({ params }: PageProps<"/tours/[slug]">) {
       </section>
       <HowItWorks />
       <FaqSection title="Before you book" faqs={faqs} subject={`the ${tour.title} journey`} />
-      <TourReview testimonial={getTestimonialForTour(tour.slug)} />
+      {review && <TourReview review={review} />}
       <TourEnquiry tour={tour} places={destinations.map((item) => item.name)} />
       <RelatedTours tours={related} />
     </>

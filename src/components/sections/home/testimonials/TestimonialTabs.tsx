@@ -1,9 +1,12 @@
+import { ReviewerAvatar } from "@/components/ui/ReviewerAvatar";
+import { reviewsCopy } from "@/content/googleReview";
 import { cn } from "@/lib/utils/cn";
-import type { ResolvedTestimonial } from "@/types/site";
+import { formatMonthYear } from "@/lib/utils/format";
+import type { Review } from "@/types/review";
 import styles from "./Testimonials.module.css";
 
 interface TestimonialTabsProps {
-  items: ResolvedTestimonial[];
+  items: Review[];
   activeIndex: number;
   panelId: string;
   onSelect: (index: number) => void;
@@ -13,12 +16,12 @@ interface TestimonialTabsProps {
 
 export function TestimonialTabs({ items, activeIndex, panelId, onSelect, onComplete, className }: TestimonialTabsProps) {
   return (
-    <div role="tablist" aria-label="Traveller stories" className={cn("grid grid-cols-4 gap-3 sm:gap-6", className)}>
+    <div role="tablist" aria-label={reviewsCopy.label} className={cn("grid grid-cols-4 gap-3 sm:gap-6", className)}>
       {items.map((item, index) => {
         const active = index === activeIndex;
         return (
           <button
-            key={item.name}
+            key={item.id}
             type="button"
             role="tab"
             aria-selected={active}
@@ -33,15 +36,20 @@ export function TestimonialTabs({ items, activeIndex, panelId, onSelect, onCompl
                 className={cn("absolute inset-0 rounded-full bg-ink", styles.progress)}
               />
             </span>
-            <span
-              className={cn(
-                "mt-3 block truncate text-[13px] font-medium transition-colors duration-300 sm:mt-4 sm:text-[14px]",
-                active ? "text-ink" : "text-slate group-hover:text-ink",
-              )}
-            >
-              {item.name}
+            <span className="mt-3 flex min-w-0 items-center gap-2 sm:mt-4">
+              <ReviewerAvatar name={item.name} src={item.photoUrl} size="sm" className="hidden sm:grid" />
+              <span
+                className={cn(
+                  "truncate text-[13px] font-medium transition-colors duration-300 sm:text-[14px]",
+                  active ? "text-ink" : "text-slate group-hover:text-ink",
+                )}
+              >
+                {item.name}
+              </span>
             </span>
-            <span className="mt-0.5 hidden truncate text-[13px] text-slate sm:block">{item.tourTitle}</span>
+            <span className="mt-0.5 hidden truncate text-[13px] text-slate sm:block">
+              {formatMonthYear(item.createdAt)}
+            </span>
           </button>
         );
       })}

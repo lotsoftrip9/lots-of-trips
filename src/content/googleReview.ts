@@ -10,3 +10,13 @@ export const googleReviewCopy = {
   cardMeta: "Lots of Trips · Dehradun",
   steps: ["Tap a star to open Google", "Pick your rating", "Share a line about your trip"],
 };
+
+export const reviewsCopy = {
+  label: "Traveller stories",
+  title: "In their",
+  emphasis: "own words.",
+  summaryLabel: "Google reviews",
+  source: "Google review",
+  readAll: "Read all reviews",
+  basedOn: (count: string) => `Based on ${count} on Google`,
+};

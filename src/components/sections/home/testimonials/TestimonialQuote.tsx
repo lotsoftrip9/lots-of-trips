@@ -27,8 +27,8 @@ interface TestimonialQuoteProps {
 export function TestimonialQuote({ quotes, activeIndex }: TestimonialQuoteProps) {
   return (
     <div className="grid">
-      {quotes.map((quote) => (
-        <p key={quote} aria-hidden className={cn(QUOTE_CLASS, "invisible")}>
+      {quotes.map((quote, index) => (
+        <p key={index} aria-hidden className={cn(QUOTE_CLASS, "invisible")}>
           “{quote}”
         </p>
       ))}
