@@ -51,7 +51,7 @@ export async function getGoogleReviews(): Promise<ReviewSummary | null> {
 
     const reviews = json.reviews
       .map(toReview)
-      .filter((review) => review.comment)
+      .sort((a, b) => Number(!a.comment) - Number(!b.comment))
       .slice(0, MAX_REVIEWS);
     if (!reviews.length) return null;
 
@@ -62,4 +62,9 @@ export async function getGoogleReviews(): Promise<ReviewSummary | null> {
 }
 
 export const getFeaturedReview = (summary: ReviewSummary | null) =>
-  summary?.reviews.reduce((longest, review) => (review.comment.length > longest.comment.length ? review : longest));
+  summary?.reviews
+    .filter((review) => review.comment)
+    .reduce<Review | undefined>(
+      (longest, review) => (!longest || review.comment.length > longest.comment.length ? review : longest),
+      undefined,
+    );

@@ -18,6 +18,7 @@ export const reviewsCopy = {
   summaryLabel: "Google reviews",
   source: "Google review",
   readAll: "Read all reviews",
+  ratingOnly: (rating: number) => `Rated us ${rating} out of 5 on Google`,
   mediaLabel: (name: string) => `Photos from ${name}'s review on Google`,
   basedOn: (count: string) => `Based on ${count} on Google`,
 };

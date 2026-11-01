@@ -16,7 +16,14 @@ interface TestimonialTabsProps {
 
 export function TestimonialTabs({ items, activeIndex, panelId, onSelect, onComplete, className }: TestimonialTabsProps) {
   return (
-    <div role="tablist" aria-label={reviewsCopy.label} className={cn("grid grid-cols-4 gap-3 sm:gap-6", className)}>
+    <div
+      role="tablist"
+      aria-label={reviewsCopy.label}
+      className={cn(
+        "grid scrollbar-none auto-cols-[7.5rem] grid-flow-col gap-3 overflow-x-auto sm:auto-cols-[10rem] sm:gap-6",
+        className,
+      )}
+    >
       {items.map((item, index) => {
         const active = index === activeIndex;
         return (

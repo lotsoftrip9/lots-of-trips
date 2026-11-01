@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils/cn";
 import { truncateAtWord } from "@/lib/utils/format";
 import type { Review } from "@/types/review";
 import { ReviewMedia } from "./ReviewMedia";
+import { ReviewRatingSlide } from "./ReviewRatingSlide";
 
 const QUOTE_MAX_LENGTH = 200;
 const SLOT_CLASS = "col-start-1 row-start-1";
@@ -40,7 +41,11 @@ export function TestimonialQuote({ reviews, activeIndex, className }: Testimonia
     <div className={cn("grid", className)}>
       {reviews.map((review) => (
         <div key={review.id} aria-hidden className={cn(SLOT_CLASS, "invisible")}>
-          <p className={QUOTE_CLASS}>{formatQuote(review.comment)}</p>
+          {review.comment ? (
+            <p className={QUOTE_CLASS}>{formatQuote(review.comment)}</p>
+          ) : (
+            <ReviewRatingSlide rating={review.rating} />
+          )}
           <ReviewMedia name={review.name} media={review.media} className={MEDIA_CLASS} />
         </div>
       ))}
@@ -53,17 +58,23 @@ export function TestimonialQuote({ reviews, activeIndex, className }: Testimonia
           exit="exit"
           className={SLOT_CLASS}
         >
-          <blockquote className={QUOTE_CLASS}>
-            {formatQuote(active.comment)
-              .split(" ")
-              .map((word, index) => (
-                <Fragment key={index}>
-                  <motion.span variants={wordVariants} className="inline-block">
-                    {word}
-                  </motion.span>{" "}
-                </Fragment>
-              ))}
-          </blockquote>
+          {active.comment ? (
+            <blockquote className={QUOTE_CLASS}>
+              {formatQuote(active.comment)
+                .split(" ")
+                .map((word, index) => (
+                  <Fragment key={index}>
+                    <motion.span variants={wordVariants} className="inline-block">
+                      {word}
+                    </motion.span>{" "}
+                  </Fragment>
+                ))}
+            </blockquote>
+          ) : (
+            <motion.div variants={wordVariants}>
+              <ReviewRatingSlide rating={active.rating} />
+            </motion.div>
+          )}
           <motion.div variants={wordVariants}>
             <ReviewMedia name={active.name} media={active.media} className={MEDIA_CLASS} />
           </motion.div>
