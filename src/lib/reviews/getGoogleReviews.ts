@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 import type { Review, ReviewSummary } from "@/types/review";
 
 const ENDPOINT = "https://api.featurable.com/v1/widgets";
-const MAX_REVIEWS = 4;
+const MAX_REVIEWS = 10;
 
 interface FeaturableReview {
   reviewId: string;
@@ -11,6 +11,7 @@ interface FeaturableReview {
   starRating: number;
   comment?: string;
   createTime: string;
+  reviewMediaItems?: { thumbnailUrl: string; videoUrl?: string }[];
 }
 
 interface FeaturableResponse {
@@ -20,12 +21,20 @@ interface FeaturableResponse {
   reviews: FeaturableReview[];
 }
 
-const toReview = ({ reviewId, reviewer, starRating, comment, createTime }: FeaturableReview): Review => ({
+const toReview = ({
+  reviewId,
+  reviewer,
+  starRating,
+  comment,
+  createTime,
+  reviewMediaItems = [],
+}: FeaturableReview): Review => ({
   id: reviewId,
   name: reviewer.displayName,
   photoUrl: reviewer.profilePhotoUrl,
   rating: starRating,
   comment: comment?.trim() ?? "",
+  media: reviewMediaItems.filter((item) => !item.videoUrl).map((item) => item.thumbnailUrl),
   createdAt: createTime,
 });
 

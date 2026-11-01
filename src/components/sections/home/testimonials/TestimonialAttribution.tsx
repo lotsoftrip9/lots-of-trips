@@ -15,10 +15,10 @@ export function TestimonialAttribution({ review }: { review: Review }) {
     <AnimatePresence mode="wait">
       <motion.div
         key={id}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0, transition: { delay: 0.45, duration: 0.7, ease: CUBIC.outExpo } }}
+        initial={{ opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: CUBIC.outExpo } }}
         exit={{ opacity: 0, transition: { duration: 0.2 } }}
-        className="mt-10 flex items-center gap-3.5 lg:mt-12"
+        className="flex items-center gap-3.5"
       >
         <ReviewerAvatar name={name} src={photoUrl} />
         <span>

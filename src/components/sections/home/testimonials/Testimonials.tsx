@@ -6,7 +6,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { reviewsCopy } from "@/content/googleReview";
 import { cn } from "@/lib/utils/cn";
-import { truncateAtWord } from "@/lib/utils/format";
 import type { ReviewSummary } from "@/types/review";
 import { ReviewSummaryCard } from "./ReviewSummaryCard";
 import { TestimonialAttribution } from "./TestimonialAttribution";
@@ -15,7 +14,6 @@ import { TestimonialTabs } from "./TestimonialTabs";
 import styles from "./Testimonials.module.css";
 
 const SWIPE_THRESHOLD = 48;
-const QUOTE_MAX_LENGTH = 220;
 
 export function Testimonials({ summary }: { summary: ReviewSummary }) {
   const { reviews } = summary;
@@ -49,32 +47,30 @@ export function Testimonials({ summary }: { summary: ReviewSummary }) {
         }
       />
 
-      <Reveal className={cn("mt-10 lg:mt-16", styles.stage)}>
+      <Reveal className={cn("mt-10 lg:mt-14", styles.stage)}>
         <motion.div
           onPanEnd={handleSwipe}
-          className="grid touch-pan-y gap-8 sm:gap-10 lg:grid-cols-12 lg:items-center lg:gap-16"
+          className="grid touch-pan-y gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16"
         >
           <ReviewSummaryCard summary={summary} className="lg:order-last lg:col-span-5" />
-          <div id={panelId} role={hasTabs ? "tabpanel" : undefined} className="lg:col-span-7">
-            <TestimonialQuote
-              quotes={reviews.map((review) => truncateAtWord(review.comment, QUOTE_MAX_LENGTH))}
-              activeIndex={activeIndex}
-            />
-            <TestimonialAttribution review={reviews[activeIndex]} />
+          <div className="flex flex-col lg:col-span-7">
+            <div id={panelId} role={hasTabs ? "tabpanel" : undefined}>
+              <TestimonialAttribution review={reviews[activeIndex]} />
+              <TestimonialQuote reviews={reviews} activeIndex={activeIndex} className="mt-6 lg:mt-8" />
+            </div>
+            {hasTabs && (
+              <TestimonialTabs
+                items={reviews}
+                activeIndex={activeIndex}
+                panelId={panelId}
+                onSelect={setActiveIndex}
+                onComplete={() => step(1)}
+                className="mt-10 lg:mt-auto lg:pt-12"
+              />
+            )}
           </div>
         </motion.div>
       </Reveal>
-
-      {hasTabs && (
-        <TestimonialTabs
-          items={reviews}
-          activeIndex={activeIndex}
-          panelId={panelId}
-          onSelect={setActiveIndex}
-          onComplete={() => step(1)}
-          className="mt-10 lg:mt-16"
-        />
-      )}
     </section>
   );
 }

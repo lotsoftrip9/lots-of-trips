@@ -4,6 +4,7 @@ export interface Review {
   photoUrl?: string;
   rating: number;
   comment: string;
+  media: string[];
   createdAt: string;
 }
 
