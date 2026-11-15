@@ -15,22 +15,22 @@ export function DestinationMap({ data }: { data: MapData }) {
 
   return (
     <section className="relative overflow-hidden bg-night py-section text-white">
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-144 w-240 -translate-x-1/2 rounded-full bg-[#f0d3a0]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-144 w-240 -translate-x-1/2 rounded-full bg-champagne/10 blur-[140px]" />
 
       <div className="relative container-x">
         <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             {hasWeather && (
-              <p className="flex items-center gap-2 text-[12px] font-medium tracking-[0.18em] text-[#f0d3a0] uppercase">
+              <p className="flex items-center gap-2 text-[12px] font-medium tracking-[0.18em] text-champagne uppercase">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#f0d3a0] opacity-60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-[#f0d3a0]" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-champagne opacity-60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-champagne" />
                 </span>
                 Live map · updated every 30 min
               </p>
             )}
             <h2 className="mt-4 text-display-lg">
-              The hills, <em className="text-[#f0d3a0]">right now.</em>
+              The hills, <em className="text-champagne">right now.</em>
             </h2>
             <p className="mt-5 text-lead text-white/60">
               All {data.destinations.length} destinations with live temperatures. Hover or tap a pin to preview —
@@ -60,13 +60,13 @@ export function DestinationMap({ data }: { data: MapData }) {
               className={cn(
                 "inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium ring-1 ring-inset transition-colors",
                 item.slug === active
-                  ? "bg-[#f0d3a0] text-night ring-[#f0d3a0]"
+                  ? "bg-champagne text-night ring-champagne"
                   : "text-white/70 ring-white/15 hover:text-white hover:ring-white/30",
               )}
             >
               {item.name}
               {item.weather && (
-                <span className={item.slug === active ? "font-semibold" : "font-semibold text-[#f0d3a0]"}>
+                <span className={item.slug === active ? "font-semibold" : "font-semibold text-champagne"}>
                   {item.weather.temperature}°
                 </span>
               )}

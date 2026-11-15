@@ -26,6 +26,7 @@ export function Carousel({ children, label, className }: CarouselProps) {
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
+    updateEdges();
     track.addEventListener("scroll", updateEdges, { passive: true });
     window.addEventListener("resize", updateEdges);
     return () => {

@@ -44,7 +44,7 @@ export function FinderField({
           open ? "bg-white/15" : "hover:bg-white/10",
         )}
       >
-        <Icon className="size-4 shrink-0 text-[#f0d3a0]" aria-hidden />
+        <Icon className="size-4 shrink-0 text-champagne" aria-hidden />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="text-[10px] font-medium tracking-[0.2em] text-white/60 uppercase">{label}</span>
           <span className="truncate text-[14px] text-white sm:text-[15px]">{value}</span>

@@ -144,16 +144,18 @@ Everything else (tour prices, testimonials, journal posts, team) is also dummy c
 ```
 
 ### Home page sections
-1. Hero — centred headline on black, framed photo below
-2. Manifesto — short statement + stats grid
+1. Hero — full-bleed slideshow, headline + one line + trip finder bar (no extra buttons)
+2. Manifesto — statement + stats grid (first stat is the live Google rating when reviews load)
 3. "Two States" — two cards (Uttarakhand, Himachal)
-4. Destination carousel (native scroll + arrow buttons)
+4. Destination carousel with a month filter (`MonthTabs`, "All" + 12 months)
 5. Featured tours — card grid
-6. Seasons — month segmented control → destinations in season
-7. Ways to travel — image tile grid
-8. Testimonials — black section, centred quote, dot navigation
-9. Instagram strip "On the trail with us" → links to @lotsoftrips_
-10. Plan-your-journey CTA card (form + WhatsApp)
+6. How it works
+7. Live destination map — charcoal section that breaks up the ivory middle
+8. Ways to travel — image tile grid
+9. Reviews — Testimonials (with "Write a Google review") when reviews load, otherwise the GoogleReview card
+10. Instagram strip "On the trail with us" → links to @lotsoftrips_
+11. FAQ
+12. Trip planner (fields + WhatsApp preview)
 
 ---
 

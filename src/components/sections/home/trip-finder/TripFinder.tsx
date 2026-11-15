@@ -56,7 +56,7 @@ export function TripFinder({ destinations }: { destinations: FinderDestination[]
         href={buildWhatsAppMessageLink(message)}
         target="_blank"
         rel="noopener noreferrer"
-        className="group m-1.5 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[12px] font-medium tracking-[0.16em] text-[#1c1b19] uppercase transition-colors duration-300 hover:bg-[#f0d3a0] md:m-0 md:h-13"
+        className="group m-1.5 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[12px] font-medium tracking-[0.16em] text-[#1c1b19] uppercase transition-colors duration-300 hover:bg-champagne md:m-0 md:h-13"
       >
         Plan my trip
         <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />

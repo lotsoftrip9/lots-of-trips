@@ -40,7 +40,7 @@
 }
 
 .pinGlow {
-  fill: #f0d3a0;
+  fill: var(--color-champagne);
   opacity: 0.12;
   transition: opacity 0.3s ease;
 }
@@ -51,7 +51,7 @@
 }
 
 .pinDot {
-  fill: #f0d3a0;
+  fill: var(--color-champagne);
   stroke: #14120f;
   stroke-width: 3;
   transition: r 0.3s var(--ease-out-expo);
@@ -62,7 +62,7 @@
 }
 
 .pinPulse {
-  fill: #f0d3a0;
+  fill: var(--color-champagne);
   transform-origin: center;
   transform-box: fill-box;
   animation: pulse 1.8s ease-out infinite;
@@ -80,8 +80,8 @@
 }
 
 .chip[data-active] .chipBg {
-  fill: #f0d3a0;
-  stroke: #f0d3a0;
+  fill: var(--color-champagne);
+  stroke: var(--color-champagne);
 }
 
 .chipName {
@@ -93,7 +93,7 @@
 .chipTemp {
   font-size: 13.5px;
   font-weight: 700;
-  fill: #f0d3a0;
+  fill: var(--color-champagne);
 }
 
 .chip[data-active] .chipName,

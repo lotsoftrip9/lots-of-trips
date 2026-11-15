@@ -5,7 +5,6 @@ import { FeaturedTours } from "@/components/sections/home/FeaturedTours";
 import { Hero } from "@/components/sections/home/Hero";
 import { InstagramStrip } from "@/components/sections/home/InstagramStrip";
 import { Manifesto } from "@/components/sections/home/Manifesto";
-import { SeasonStrip } from "@/components/sections/home/SeasonStrip";
 import { Testimonials } from "@/components/sections/home/testimonials/Testimonials";
 import { TwoStates } from "@/components/sections/home/TwoStates";
 import { TripPlanner } from "@/components/sections/home/trip-planner/TripPlanner";
@@ -122,16 +121,14 @@ export default async function HomePage() {
         slides={heroSlides.map((slide) => ({ caption: slide.caption, image: resolveImage(slide.image, slide.caption) }))}
         destinations={finderDestinations}
       />
-      <Manifesto />
-      <DestinationMap data={getMapData(weather)} />
+      <Manifesto rating={reviews} />
       <TwoStates panels={statePanels} />
-      <DestinationGallery destinations={destinations} total={destinations.length} weather={weather} />
+      <DestinationGallery destinations={destinations} weather={weather} />
       <FeaturedTours tours={getFeaturedTours()} />
       <HowItWorks />
-      <SeasonStrip destinations={destinations} />
+      <DestinationMap data={getMapData(weather)} />
       <ExperienceGrid items={experienceItems} />
-      {reviews && <Testimonials summary={reviews} />}
-      <GoogleReview />
+      {reviews ? <Testimonials summary={reviews} /> : <GoogleReview />}
       <InstagramStrip images={INSTAGRAM_REFS.map((ref) => resolveImage(ref, "Lots of Trips on Instagram"))} />
       <FaqSection title="Questions people ask before they book" faqs={homeFaqs} subject="planning a trip with you" />
       <TripPlanner destinations={finderDestinations} />

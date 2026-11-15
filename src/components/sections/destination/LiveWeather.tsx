@@ -18,16 +18,16 @@ export async function LiveWeather({ destination }: { destination: Destination })
       <Reveal className="relative grid overflow-hidden rounded-xl bg-night text-white md:grid-cols-12">
         <WeatherAmbience kind={current.kind} />
         <div className="relative p-7 md:col-span-5 md:p-10">
-          <p className="flex items-center gap-2 text-[12px] font-medium tracking-[0.18em] text-[#f0d3a0] uppercase">
+          <p className="flex items-center gap-2 text-[12px] font-medium tracking-[0.18em] text-champagne uppercase">
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#f0d3a0] opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-[#f0d3a0]" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-champagne opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-champagne" />
             </span>
             Live weather
           </p>
           <h2 className="mt-3 text-display-md">Right now in {destination.name}</h2>
           <div className="mt-8 flex items-center gap-5">
-            <WeatherIcon kind={current.kind} animated className="size-14 text-[#f0d3a0]" strokeWidth={1.4} />
+            <WeatherIcon kind={current.kind} animated className="size-14 text-champagne" strokeWidth={1.4} />
             <div>
               <p className="text-display-lg leading-none font-medium">{current.temperature}°C</p>
               <p className="mt-2 text-white/70">{current.label}</p>
@@ -47,7 +47,7 @@ export async function LiveWeather({ destination }: { destination: Destination })
                 <span className="text-[12px] font-medium text-white/70">
                   {index === 0 ? "Today" : weekday.format(new Date(`${day.date}T00:00:00Z`))}
                 </span>
-                <WeatherIcon kind={day.kind} className="size-6 text-[#f0d3a0]" strokeWidth={1.5} />
+                <WeatherIcon kind={day.kind} className="size-6 text-champagne" strokeWidth={1.5} />
                 <span className="text-[14px] font-semibold">{day.max}°</span>
                 <span className="text-[12px] text-white/50">{day.min}°</span>
               </li>

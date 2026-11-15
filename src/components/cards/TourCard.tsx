@@ -7,9 +7,9 @@ import { difficultyLabel } from "@/lib/utils/format";
 import type { Difficulty, Tour } from "@/types/tour";
 
 const DIFFICULTY_DOT: Record<Difficulty, string> = {
-  easy: "bg-[#4caf50]",
-  moderate: "bg-[#f59e0b]",
-  challenging: "bg-[#ef4444]",
+  easy: "bg-sage",
+  moderate: "bg-ochre",
+  challenging: "bg-clay",
 };
 
 export function TourCard({ tour }: { tour: Tour }) {

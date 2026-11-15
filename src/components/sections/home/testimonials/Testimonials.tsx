@@ -2,9 +2,12 @@
 
 import { motion, useInView, type PanInfo } from "motion/react";
 import { useId, useRef, useState } from "react";
+import { FcGoogle } from "react-icons/fc";
 import { Reveal } from "@/components/motion/Reveal";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionIntro } from "@/components/ui/SectionIntro";
-import { reviewsCopy } from "@/content/googleReview";
+import { googleReviewCopy, reviewsCopy } from "@/content/googleReview";
+import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils/cn";
 import type { ReviewSummary } from "@/types/review";
 import { ReviewSummaryCard } from "./ReviewSummaryCard";
@@ -44,6 +47,16 @@ export function Testimonials({ summary }: { summary: ReviewSummary }) {
           <>
             {reviewsCopy.title} <em>{reviewsCopy.emphasis}</em>
           </>
+        }
+        action={
+          <ButtonLink
+            href={siteConfig.reviews.googleUrl}
+            external
+            variant="outline"
+            icon={<FcGoogle className="size-4" />}
+          >
+            {googleReviewCopy.cta}
+          </ButtonLink>
         }
       />
 

@@ -5,6 +5,13 @@ export interface HeroSlideContent {
   caption: string;
 }
 
+export const heroCopy = {
+  eyebrow: "Uttarakhand · Himachal Pradesh",
+  title: "Where the Himalaya",
+  emphasis: "begins.",
+  intro: "Private journeys planned by people who grew up beneath these peaks.",
+};
+
 export const heroSlides: HeroSlideContent[] = [
   { image: { destination: "manali", index: 0 }, caption: "Solang Valley · Manali" },
   { image: { destination: "nainital", index: 0 }, caption: "Naini Lake at dusk · Nainital" },
