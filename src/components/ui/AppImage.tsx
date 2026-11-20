@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ImageAsset } from "@/types/image";
 import { cn } from "@/lib/utils/cn";
 
-const IMAGE_QUALITY = 90;
+const IMAGE_QUALITY = 70;
 
 interface AppImageProps {
   image: ImageAsset;

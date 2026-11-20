@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { AppImage } from "@/components/ui/AppImage";
 import { SaveTripButton } from "@/components/ui/SaveTripButton";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -20,32 +19,30 @@ export function DestinationCard({ destination, sizes, className, aspect = "portr
   return (
     <div className={cn("group relative", className)}>
       <Link href={`/destinations/${destination.slug}`} className="block">
-        <ViewTransition name={`destination-${destination.slug}`} share="morph" default="none">
-          <div
-            className={cn(
-              "relative overflow-hidden rounded-xl bg-paper",
-              aspect === "portrait" ? "aspect-4/5" : "aspect-4/3",
-            )}
-          >
-            <AppImage
-              image={destination.images[0]}
-              sizes={sizes}
-              className="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]"
-            />
-            <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-medium text-black backdrop-blur">
-              {formatAltitude(destination.altitudeM)}
+        <div
+          className={cn(
+            "relative overflow-hidden rounded-xl bg-paper",
+            aspect === "portrait" ? "aspect-4/5" : "aspect-4/3",
+          )}
+        >
+          <AppImage
+            image={destination.images[0]}
+            sizes={sizes}
+            className="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.05]"
+          />
+          <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-medium text-black backdrop-blur">
+            {formatAltitude(destination.altitudeM)}
+          </span>
+          {weather && (
+            <span
+              title={`${weather.label} in ${destination.name} right now`}
+              className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur"
+            >
+              <WeatherIcon kind={weather.kind} className="size-3.5" />
+              {weather.temperature}°
             </span>
-            {weather && (
-              <span
-                title={`${weather.label} in ${destination.name} right now`}
-                className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[12px] font-medium text-white backdrop-blur"
-              >
-                <WeatherIcon kind={weather.kind} className="size-3.5" />
-                {weather.temperature}°
-              </span>
-            )}
-          </div>
-        </ViewTransition>
+          )}
+        </div>
         <div className="mt-4 px-1">
           <p className="eyebrow text-saffron">{destination.region}</p>
           <h3 className="mt-2 text-[1.75rem] leading-tight">{destination.name}</h3>

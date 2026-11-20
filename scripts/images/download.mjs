@@ -7,7 +7,7 @@ const SCRIPT_DIR = path.dirname(new URL(import.meta.url).pathname).replace(/^\/(
 const PROJECT_ROOT = path.resolve(SCRIPT_DIR, "..", "..");
 const OUTPUT_DIR = path.join(PROJECT_ROOT, "public", "images", "destinations");
 const MANIFEST_PATH = path.join(PROJECT_ROOT, "src", "content", "generated", "images.json");
-const MAX_WIDTH = 2560;
+const MAX_WIDTH = 2400;
 const SOURCE_WIDTH = 3840;
 
 const readJson = async (file, fallback) =>
@@ -24,7 +24,7 @@ async function processImage(candidate, outputFile) {
   const response = await fetchWithRetry(sourceUrl(candidate));
   const buffer = Buffer.from(await response.arrayBuffer());
   const image = sharp(buffer).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true });
-  const info = await image.webp({ quality: 78 }).toFile(outputFile);
+  const info = await image.webp({ quality: 68, effort: 6 }).toFile(outputFile);
   const blur = await sharp(buffer).resize(16).webp({ quality: 40 }).toBuffer();
   return {
     width: info.width,

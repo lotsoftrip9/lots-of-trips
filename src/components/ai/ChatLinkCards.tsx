@@ -14,7 +14,7 @@ export function ChatLinkCards({ cards }: { cards: ChatLinkCard[] }) {
             className="group flex items-center gap-3 rounded-xl border border-line bg-surface p-2 pr-3 transition-colors hover:border-accent/50"
           >
             <span className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-paper">
-              <AppImage image={card.image} sizes="56px" quality={70} />
+              <AppImage image={card.image} sizes="56px" quality={60} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-medium text-ink">{card.title}</span>

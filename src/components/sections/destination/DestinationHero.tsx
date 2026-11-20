@@ -1,6 +1,5 @@
 import { ChevronRight, MapIcon } from "lucide-react";
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Reveal } from "@/components/motion/Reveal";
 import { AppImage } from "@/components/ui/AppImage";
@@ -22,16 +21,9 @@ export function DestinationHero({ destination }: { destination: Destination }) {
 
   return (
     <section data-header-overlay className="relative isolate flex min-h-152 flex-col overflow-hidden bg-night text-white md:h-[92svh] md:max-h-256">
-      <ViewTransition name={`destination-${destination.slug}`} share="morph" default="none">
-        <div className="absolute inset-0 -z-10">
-          <AppImage
-            image={destination.images[0]}
-            sizes="100vw"
-            preload
-            className={styles.image}
-          />
-        </div>
-      </ViewTransition>
+      <div className="absolute inset-0 -z-10">
+        <AppImage image={destination.images[0]} sizes="100vw" preload className={styles.image} />
+      </div>
       <div className="absolute inset-x-0 top-0 -z-10 h-44 bg-linear-to-b from-black/50 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-[75%] bg-linear-to-t from-black/85 via-black/40 to-transparent" />
 

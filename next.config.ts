@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 90],
+    qualities: [60, 70],
     minimumCacheTTL: 2678400,
     remotePatterns: [{ protocol: "https", hostname: "lh3.googleusercontent.com" }],
   },

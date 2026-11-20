@@ -76,7 +76,7 @@ export default function NotFound() {
               <Link
                 key={dest.slug}
                 href={`/destinations/${dest.slug}`}
-                className="group flex flex-col rounded-xl bg-surface p-3.5 ring-1 ring-line ring-inset transition-all duration-300 hover:shadow-sm hover:ring-ink/20"
+                className="group flex flex-col rounded-xl bg-surface p-3.5 ring-1 ring-line ring-inset transition-[box-shadow] duration-300 hover:shadow-sm hover:ring-ink/20"
               >
                 <span className="text-[14px] font-semibold tracking-tight text-ink group-hover:text-accent transition-colors">
                   {dest.name}

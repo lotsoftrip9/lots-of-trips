@@ -17,7 +17,7 @@ export function FounderPortrait({ src, alt, blurDataURL }: FounderPortraitProps)
             alt={alt}
             fill
             sizes="(min-width: 640px) 256px, 224px"
-            quality={92}
+            quality={70}
             placeholder="blur"
             blurDataURL={blurDataURL}
             className={styles.photo}

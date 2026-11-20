@@ -8,6 +8,7 @@ import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { mainNav } from "@/content/site";
 import { cn } from "@/lib/utils/cn";
+import { hasHeaderOverlay } from "@/lib/utils/headerOverlay";
 import type { HeaderData } from "@/types/site";
 import styles from "./Header.module.css";
 import { LanguageMenu } from "./language/LanguageMenu";
@@ -48,12 +49,14 @@ export function Header({ data }: { data: HeaderData }) {
     setOpen((value) => !value);
   };
 
+  const overlay = hasHeaderOverlay(pathname, data) || undefined;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
       <header
         className={styles.header}
+        data-overlay={overlay}
         data-solid={scrolled || open || undefined}
         data-scrolled={scrolled || undefined}
         data-menu-open={open || undefined}
@@ -89,7 +92,7 @@ export function Header({ data }: { data: HeaderData }) {
 
         {open && <MobileMenu onClose={() => setOpen(false)} />}
       </header>
-      <div aria-hidden className={cn("h-header", styles.spacer)} />
+      <div aria-hidden data-overlay={overlay} className={cn("h-header", styles.spacer)} />
     </>
   );
 }

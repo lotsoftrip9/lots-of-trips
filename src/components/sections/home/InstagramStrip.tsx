@@ -41,7 +41,7 @@ export function InstagramStrip({ images }: { images: ImageAsset[] }) {
                 sizes="(min-width: 768px) 13rem, 50vw"
                 className="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-110"
               />
-              <span className="absolute inset-0 grid place-items-center bg-black/0 text-white opacity-0 transition-all duration-300 group-hover:bg-black/30 group-hover:opacity-100">
+              <span className="absolute inset-0 grid place-items-center bg-black/0 text-white opacity-0 transition-[opacity,background-color] duration-300 group-hover:bg-black/30 group-hover:opacity-100">
                 <FaInstagram className="size-7" />
               </span>
             </a>
