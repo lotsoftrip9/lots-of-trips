@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
     phoneDisplay: "+91 70152 48493",
     phoneE164: "+917015248493",
     whatsappNumber: "917015248493",
-    email: "info.lotsoftrips@gmail.com",
+    email: "info.lotsoftrip@gmail.com",
     address: "Rajpur Road, Dehradun, Uttarakhand 248001",
     hours: "Mon – Sat · 10 am – 7 pm IST · Sunday closed",
     openingHours: {
