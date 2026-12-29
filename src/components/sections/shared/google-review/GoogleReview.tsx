@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { googleReviewCopy } from "@/content/googleReview";
 import { siteConfig } from "@/content/site";
 import { ReviewCard } from "./ReviewCard";
+import { ReviewQrCode } from "./ReviewQrCode";
 
 export function GoogleReview() {
   const { label, title, emphasis, description, cta, note } = googleReviewCopy;
@@ -30,6 +31,7 @@ export function GoogleReview() {
               </ButtonLink>
               <p className="text-[13px] text-white/45">{note}</p>
             </div>
+            <ReviewQrCode className="mt-8 hidden border-t border-white/10 pt-8 md:flex" />
           </div>
           <ReviewCard className="lg:col-span-5" />
         </div>

@@ -29,8 +29,9 @@ export const siteConfig: SiteConfig = {
     },
   },
   reviews: {
-    googleUrl: "https://g.page/r/CdhtxCBd_Vo4ECE/review",
-    listUrl: "https://search.google.com/local/reviews?placeid=ChIJv-ZsjuE_fwIR2G3EIF39Wjg",
+    googleUrl: "https://g.page/r/CVbnZw_H7t1XEAE/review",
+    qrSrc: "/google-review-qr.svg",
+    listUrl: "https://search.google.com/local/reviews?placeid=ChIJS9WzwAvziwURVudnD8fu3Vc",
     featurableWidgetId: "ba1aa4c0-829a-4e6c-975e-a573e7b3f33b",
   },
 };

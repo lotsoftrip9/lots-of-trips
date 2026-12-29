@@ -29,6 +29,7 @@ export interface SiteConfig {
   };
   reviews: {
     googleUrl: string;
+    qrSrc: string;
     listUrl: string;
     featurableWidgetId: string;
   };
